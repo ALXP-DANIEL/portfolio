@@ -152,13 +152,24 @@ export function useSpotlightMotion({
         ix?.(0);
       };
 
+      const onFocusIn = () => setPaused(true);
+      const onFocusOut = (event: FocusEvent) => {
+        if (!root.contains(event.relatedTarget as Node | null)) {
+          setPaused(false);
+        }
+      };
+
       root.addEventListener("pointerenter", onEnter);
       root.addEventListener("pointermove", onMove);
       root.addEventListener("pointerleave", onLeave);
+      root.addEventListener("focusin", onFocusIn);
+      root.addEventListener("focusout", onFocusOut);
       return () => {
         root.removeEventListener("pointerenter", onEnter);
         root.removeEventListener("pointermove", onMove);
         root.removeEventListener("pointerleave", onLeave);
+        root.removeEventListener("focusin", onFocusIn);
+        root.removeEventListener("focusout", onFocusOut);
       };
     },
     { scope: rootRef },

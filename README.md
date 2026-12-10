@@ -29,12 +29,12 @@ npm install
 npm run dev
 ```
 
-| Script           | Purpose                        |
-| ---------------- | ------------------------------ |
-| `npm run dev`    | Start the dev server           |
-| `npm run build`  | Production build               |
-| `npm run lint`   | Biome lint and format check    |
-| `npm run format` | Apply Biome formatting         |
+| Script           | Purpose                     |
+| ---------------- | --------------------------- |
+| `npm run dev`    | Start the dev server        |
+| `npm run build`  | Production build            |
+| `npm run lint`   | Biome lint and format check |
+| `npm run format` | Apply Biome formatting      |
 
 On `/work`, press `R` to revalidate the GitHub cache without waiting for the
 weekly refresh.

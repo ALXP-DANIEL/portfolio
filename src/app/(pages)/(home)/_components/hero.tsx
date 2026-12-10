@@ -241,7 +241,10 @@ export default function Hero() {
           <span ref={roleRef} aria-live="off">
             {ROLES[0]}
           </span>
-          <span className="ml-0.5 inline-block h-[1em] w-[0.5ch] translate-y-[0.12em] animate-pulse bg-foreground/60" />
+          <span
+            aria-hidden="true"
+            className="ml-0.5 inline-block h-[1em] w-[0.5ch] translate-y-[0.12em] animate-pulse bg-foreground/60"
+          />
         </p>
 
         <p

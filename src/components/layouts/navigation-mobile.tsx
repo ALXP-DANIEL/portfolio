@@ -131,6 +131,7 @@ export default function NavigationMobile({
         className="site-nav-mobile fixed left-1/2 z-250 block -translate-x-1/2 lg:hidden"
       >
         <nav
+          aria-label="Primary"
           className={cn(
             "relative w-[calc(100vw-2.5rem)] max-w-sm overflow-hidden rounded-full border border-border bg-background p-1.5 shadow-lg transition-[border-radius] duration-300 ease-out",
             atBottom

@@ -8,7 +8,9 @@ import RootLayoutWrapper from "@/components/layouts/root-layout";
 import SplashGate from "@/components/layouts/splash-gate";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { ReducedMotionGuard } from "@/components/reduced-motion-guard";
+import { experienceConfig, skillsConfig } from "@/config/resume";
 import { siteConfig } from "@/config/site";
+import { socialsConfig } from "@/config/sosial";
 import { env } from "@/env";
 import { PageScrollStateProvider } from "@/hooks/use-page-scroll-state";
 import { cn } from "@/lib/utils";
@@ -67,9 +69,16 @@ const personJsonLd = {
   url: siteConfig.url.base,
   jobTitle: "Full-Stack Web Developer",
   description: siteConfig.description,
-  sameAs: Object.values(siteConfig.links).filter((link) =>
-    link.startsWith("http"),
-  ),
+  ...(experienceConfig[0]
+    ? {
+        worksFor: {
+          "@type": "Organization",
+          name: experienceConfig[0].company,
+        },
+      }
+    : {}),
+  knowsAbout: skillsConfig.flatMap((group) => group.items),
+  sameAs: socialsConfig.map((social) => social.link),
 };
 
 const isMaintenance = env.IS_MAINTENANCE === "true";

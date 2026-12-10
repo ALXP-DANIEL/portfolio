@@ -20,21 +20,21 @@ type WorkDetailViewProps = {
   projects: readonly Project[];
 };
 
-const isLocalHref = (href: string) =>
-  href.startsWith("/") || href.startsWith("#") || href.startsWith("?");
+import { isLocalHref, openHref } from "../_lib/project-links";
 
-/** Frameable live sites open inside the portfolio's shell; others leave. */
-const openHref = (project: Project) =>
-  project.embeddable
-    ? `/work/${project.slug}/live`
-    : (project.actions.open ?? "");
-
-export default function WorkDetailView({ project }: WorkDetailViewProps) {
+export default function WorkDetailView({
+  project,
+  index,
+  projects,
+}: WorkDetailViewProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
 
   const { flags } = project;
   const heroImage = project.cover ?? project.gallery[0]?.src;
+  const count = projects.length;
+  const prevProject = count > 1 ? projects[(index - 1 + count) % count] : null;
+  const nextProject = count > 1 ? projects[(index + 1) % count] : null;
 
   useDetailMotion({ rootRef, heroRef });
 
@@ -62,7 +62,7 @@ export default function WorkDetailView({ project }: WorkDetailViewProps) {
           {project.featured ? (
             <span
               data-entrance="detail-head"
-              className="rounded-full border border-amber-300/40 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.16em] text-amber-300/90 uppercase"
+              className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.16em] text-amber-700 uppercase dark:border-amber-300/40 dark:text-amber-300/90"
             >
               Spotlight
             </span>
@@ -248,6 +248,48 @@ export default function WorkDetailView({ project }: WorkDetailViewProps) {
             <WorkReadme source={project.readme} />
           </div>
         </section>
+      ) : null}
+
+      {/* prev / next project */}
+      {prevProject && nextProject ? (
+        <nav
+          aria-label="Project navigation"
+          data-entrance="detail-reveal"
+          className="grid gap-4 border-t border-border pt-10 sm:grid-cols-2"
+        >
+          <Link
+            href={`/work/${prevProject.slug}`}
+            data-reticle
+            className="group flex flex-col gap-1.5 border border-border bg-background/60 p-5 transition-colors hover:border-foreground/25 hover:bg-background"
+          >
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] text-foreground/50 uppercase">
+              <Icons.Generic.Back
+                className="size-3 transition-transform duration-300 group-hover:-translate-x-0.5"
+                weight="bold"
+              />
+              Previous
+            </span>
+            <span className="truncate text-lg font-medium tracking-tight text-foreground">
+              {prevProject.title}
+            </span>
+          </Link>
+          <Link
+            href={`/work/${nextProject.slug}`}
+            data-reticle
+            className="group flex flex-col items-end gap-1.5 border border-border bg-background/60 p-5 text-right transition-colors hover:border-foreground/25 hover:bg-background"
+          >
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] text-foreground/50 uppercase">
+              Next
+              <Icons.Generic.Forward
+                className="size-3 transition-transform duration-300 group-hover:translate-x-0.5"
+                weight="bold"
+              />
+            </span>
+            <span className="truncate text-lg font-medium tracking-tight text-foreground">
+              {nextProject.title}
+            </span>
+          </Link>
+        </nav>
       ) : null}
     </article>
   );

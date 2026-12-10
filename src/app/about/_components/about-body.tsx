@@ -5,9 +5,12 @@ import { HardDrivesIcon } from "@phosphor-icons/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { useRef } from "react";
+import { Icons } from "@/components/icons";
 import {
+  aboutConfig,
   educationConfig,
   experienceConfig,
   languagesConfig,
@@ -108,7 +111,7 @@ export default function AboutBody() {
   useGSAP(
     () => {
       const blocks = gsap.utils.toArray<HTMLElement>("[data-reveal]");
-      ScrollTrigger.batch(blocks, {
+      const triggers = ScrollTrigger.batch(blocks, {
         start: "top 88%",
         once: true,
         onEnter: (batch) =>
@@ -125,7 +128,7 @@ export default function AboutBody() {
           ),
       });
       return () => {
-        for (const t of ScrollTrigger.getAll()) t.kill();
+        for (const t of triggers) t.kill();
       };
     },
     { scope: ref },
@@ -133,6 +136,42 @@ export default function AboutBody() {
 
   return (
     <div ref={ref} className="flex flex-col gap-14 sm:gap-20">
+      {/* overview */}
+      <Section label="Overview">
+        <div className="flex max-w-3xl flex-col gap-4">
+          {aboutConfig.map((paragraph) => (
+            <p
+              key={paragraph}
+              className="text-sm leading-7 text-foreground/70 sm:text-base sm:leading-8"
+            >
+              {paragraph}
+            </p>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="/RESUME.pdf"
+            target="_blank"
+            rel="noreferrer"
+            data-reticle
+            className="group inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-xs font-medium text-background transition-colors hover:bg-foreground/90"
+          >
+            Resume
+            <Icons.Layout.Footer.ArrowUpRight
+              className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              weight="bold"
+            />
+          </a>
+          <Link
+            href="/contact"
+            data-reticle
+            className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 font-mono text-xs tracking-wide text-foreground/70 transition-colors hover:bg-foreground/5 hover:text-foreground"
+          >
+            Get in touch
+          </Link>
+        </div>
+      </Section>
+
       {/* experience */}
       <Section label="Experience">
         <ol className="flex flex-col">

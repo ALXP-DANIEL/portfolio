@@ -13,16 +13,8 @@ import {
   AUTOPLAY_MS,
   useSpotlightMotion,
 } from "../_hooks/use-spotlight-motion";
+import { isLocalHref, openHref } from "../_lib/project-links";
 import WorkCover from "./work-cover";
-
-const isLocalHref = (href: string) =>
-  href.startsWith("/") || href.startsWith("#") || href.startsWith("?");
-
-/** Frameable live sites open inside the portfolio's shell; others leave. */
-const openHref = (project: Project) =>
-  project.embeddable
-    ? `/work/${project.slug}/live`
-    : (project.actions.open ?? "");
 
 export default function WorkSpotlight({
   projects,
@@ -228,6 +220,7 @@ export default function WorkSpotlight({
             type="button"
             data-reticle
             aria-label={`Go to ${item.title}`}
+            aria-current={index === active ? "true" : undefined}
             onClick={() => setActive(index)}
             className="group relative h-1 flex-1 overflow-hidden rounded-full bg-foreground/12"
           >

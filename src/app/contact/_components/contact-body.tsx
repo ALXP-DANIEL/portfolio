@@ -31,10 +31,19 @@ function useLocalTime() {
 
 export default function ContactBody() {
   const rootRef = useRef<HTMLDivElement>(null);
+  const copyTimerRef = useRef<number | null>(null);
   const [flipped, setFlipped] = useState(false);
   const [copied, setCopied] = useState(false);
   const time = useLocalTime();
   const email = cardContact.email;
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   useSplashGsap(
     (gsap) => {
@@ -57,7 +66,13 @@ export default function ContactBody() {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        copyTimerRef.current = null;
+      }, 1600);
     } catch {
       /* clipboard blocked — the mailto link still works */
     }
@@ -71,7 +86,7 @@ export default function ContactBody() {
     link.href = url;
     link.download = "alxp-daniel.vcf";
     link.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   return (

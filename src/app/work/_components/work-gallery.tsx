@@ -10,6 +10,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/shadcn/dialog";
+import { useOverlayCursor } from "@/hooks/use-overlay-cursor";
 import type { ProjectImage } from "@/types/project";
 
 export default function WorkGallery({
@@ -22,6 +23,8 @@ export default function WorkGallery({
   const count = images.length;
   const isOpen = index !== null;
   const active = index === null ? null : images[index];
+
+  useOverlayCursor(isOpen);
 
   const close = useCallback(() => setIndex(null), []);
   const step = useCallback(
@@ -61,7 +64,7 @@ export default function WorkGallery({
               className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
             />
             {image.caption ? (
-              <span className="absolute inset-x-0 bottom-0 truncate bg-linear-to-t from-black/70 to-transparent px-3 py-2 text-left text-[11px] text-foreground/75">
+              <span className="absolute inset-x-0 bottom-0 truncate bg-linear-to-t from-black/70 to-transparent px-3 py-2 text-left text-[11px] text-white/85">
                 {image.caption}
               </span>
             ) : null}
@@ -104,7 +107,7 @@ export default function WorkGallery({
                 data-reticle
                 aria-label="Close"
                 onClick={close}
-                className="absolute top-4 right-4 size-10 bg-black/40 text-foreground/75"
+                className="absolute top-4 right-4 size-10 border-white/15 bg-black/50 text-white/80 hover:bg-white/15 hover:text-white"
               >
                 <XIcon className="size-4" weight="bold" />
               </IconButton>
@@ -115,7 +118,7 @@ export default function WorkGallery({
                     data-reticle
                     aria-label="Previous image"
                     onClick={() => step(-1)}
-                    className="absolute top-1/2 left-2 size-10 -translate-y-1/2 bg-black/40 text-foreground/75 sm:left-5 sm:size-12"
+                    className="absolute top-1/2 left-2 size-10 -translate-y-1/2 border-white/15 bg-black/50 text-white/80 hover:bg-white/15 hover:text-white sm:left-5 sm:size-12"
                   >
                     <CaretLeftIcon className="size-4 sm:size-5" weight="bold" />
                   </IconButton>
@@ -123,7 +126,7 @@ export default function WorkGallery({
                     data-reticle
                     aria-label="Next image"
                     onClick={() => step(1)}
-                    className="absolute top-1/2 right-2 size-10 -translate-y-1/2 bg-black/40 text-foreground/75 sm:right-5 sm:size-12"
+                    className="absolute top-1/2 right-2 size-10 -translate-y-1/2 border-white/15 bg-black/50 text-white/80 hover:bg-white/15 hover:text-white sm:right-5 sm:size-12"
                   >
                     <CaretRightIcon
                       className="size-4 sm:size-5"
@@ -135,10 +138,10 @@ export default function WorkGallery({
 
               <div className="absolute inset-x-0 bottom-5 flex justify-center px-4">
                 <div className="flex max-w-[90vw] items-center gap-3 rounded-full border border-white/10 bg-black/85 px-4 py-1.5">
-                  <span className="truncate font-mono text-[11px] tracking-wide text-foreground/70">
+                  <span className="truncate font-mono text-[11px] tracking-wide text-white/80">
                     {active.caption ?? active.alt ?? "Preview"}
                   </span>
-                  <span className="shrink-0 font-mono text-[11px] tracking-wide text-foreground/60 tabular-nums">
+                  <span className="shrink-0 font-mono text-[11px] tracking-wide text-white/60 tabular-nums">
                     {String((index ?? 0) + 1).padStart(2, "0")} /{" "}
                     {String(count).padStart(2, "0")}
                   </span>

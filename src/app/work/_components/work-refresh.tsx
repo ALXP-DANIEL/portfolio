@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Status = "idle" | "loading" | "done" | "error";
 
@@ -11,10 +11,13 @@ type Status = "idle" | "loading" | "done" | "error";
 export default function WorkRefresh() {
   const router = useRouter();
   const [status, setStatus] = useState<Status>("idle");
+  const loadingRef = useRef(false);
 
   useEffect(() => {
     const onKey = async (e: KeyboardEvent) => {
-      if (e.key !== "r" || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.repeat || e.key !== "r" || e.metaKey || e.ctrlKey || e.altKey)
+        return;
+      if (loadingRef.current) return;
       const el = e.target as HTMLElement | null;
       if (
         el &&
@@ -25,6 +28,7 @@ export default function WorkRefresh() {
         return;
       }
 
+      loadingRef.current = true;
       setStatus("loading");
       try {
         const res = await fetch("/api/revalidate");
@@ -33,6 +37,7 @@ export default function WorkRefresh() {
       } catch {
         setStatus("error");
       } finally {
+        loadingRef.current = false;
         window.setTimeout(() => setStatus("idle"), 2200);
       }
     };

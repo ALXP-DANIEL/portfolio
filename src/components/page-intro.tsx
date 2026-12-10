@@ -8,14 +8,17 @@ import { cn } from "@/lib/utils";
 type PageIntroProps = {
   title: ReactNode;
   description?: ReactNode;
+  as?: "h1" | "h2";
   className?: string;
 };
 
 export default function PageIntro({
   title,
   description,
+  as = "h1",
   className,
 }: PageIntroProps) {
+  const Heading = as;
   const ref = useRef<HTMLDivElement>(null);
 
   useSplashGsap(
@@ -45,13 +48,13 @@ export default function PageIntro({
 
   return (
     <div ref={ref} className={cn("flex flex-col gap-5", className)}>
-      <h1 className="text-5xl font-semibold tracking-tight text-foreground sm:text-7xl">
+      <Heading className="text-5xl font-semibold tracking-tight text-foreground sm:text-7xl">
         <span className="block overflow-hidden pb-[0.1em]">
           <span data-entrance="page-intro-title" className="block">
             {title}
           </span>
         </span>
-      </h1>
+      </Heading>
 
       {description ? (
         <p

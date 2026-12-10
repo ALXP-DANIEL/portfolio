@@ -36,31 +36,78 @@ export default function Footer() {
   }, [atBottom]);
 
   return (
-    <footer
-      ref={footerRef}
-      data-site-chrome
-      className="site-footer pointer-events-none fixed inset-x-0 z-250 px-4"
-    >
-      <div className="pointer-events-auto">
-        <div
-          className={cn(
-            "relative mx-auto hidden items-center justify-between gap-4 overflow-hidden rounded-full border border-border bg-background p-1.5 shadow-lg transition-[border-radius] duration-300 ease-out lg:flex",
-            atBottom
-              ? "rounded-t-[2rem] rounded-b-none"
-              : "rounded-t-[2rem] rounded-b-[2rem]",
-          )}
-        >
-          <div className="flex items-center gap-4 text-xs text-muted-foreground">
-            <span className="px-3 font-mono tracking-wide">
-              © {year} {siteConfig.name}
-            </span>
-            <span className="hidden h-1 w-1 rounded-full bg-border sm:inline-block" />
-            <span className="hidden px-3 font-mono tracking-wide sm:inline-block">
-              {siteConfig.author}
+    <>
+      <footer
+        ref={footerRef}
+        data-site-chrome
+        className="site-footer pointer-events-none fixed inset-x-0 z-250 hidden px-4 lg:block"
+      >
+        <div className="pointer-events-auto">
+          <div
+            className={cn(
+              "relative mx-auto flex items-center justify-between gap-4 overflow-hidden rounded-full border border-border bg-background p-1.5 shadow-lg transition-[border-radius] duration-300 ease-out",
+              atBottom
+                ? "rounded-t-[2rem] rounded-b-none"
+                : "rounded-t-[2rem] rounded-b-[2rem]",
+            )}
+          >
+            <div className="flex items-center gap-4 text-xs text-muted-foreground">
+              <span className="px-3 font-mono tracking-wide">
+                © {year} {siteConfig.name}
+              </span>
+              <span className="hidden h-1 w-1 rounded-full bg-border sm:inline-block" />
+              <span className="hidden px-3 font-mono tracking-wide sm:inline-block">
+                {siteConfig.author}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              {socialsConfig.map(({ icon, link, platform }) => {
+                const Icon = Icons.Social[icon];
+
+                return (
+                  <Link
+                    key={platform}
+                    href={link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={platform}
+                    className="group inline-flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground"
+                  >
+                    <Icon
+                      className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      weight="bold"
+                    />
+                  </Link>
+                );
+              })}
+
+              <Link
+                href={emailHref}
+                className="ml-1 inline-flex items-center gap-2 rounded-full border border-border/60 bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
+              >
+                Say hello
+                <Icons.Layout.Footer.ArrowUpRight
+                  className="size-3.5"
+                  weight="bold"
+                />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <footer
+        data-site-chrome
+        className="border-t border-border px-5 pt-8 pb-24 lg:hidden"
+      >
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-1 font-mono text-xs text-muted-foreground">
+            <span>
+              © {year} {siteConfig.author}
             </span>
           </div>
-
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {socialsConfig.map(({ icon, link, platform }) => {
               const Icon = Icons.Social[icon];
 
@@ -71,19 +118,15 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={platform}
-                  className="group inline-flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground"
+                  className="inline-flex size-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground"
                 >
-                  <Icon
-                    className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    weight="bold"
-                  />
+                  <Icon className="size-3.5" weight="bold" />
                 </Link>
               );
             })}
-
             <Link
               href={emailHref}
-              className="ml-1 inline-flex items-center gap-2 rounded-full border border-border/60 bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
+              className="ml-1 inline-flex items-center gap-2 rounded-full border border-border/60 bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground"
             >
               Say hello
               <Icons.Layout.Footer.ArrowUpRight
@@ -93,7 +136,7 @@ export default function Footer() {
             </Link>
           </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   );
 }

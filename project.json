@@ -7,13 +7,7 @@
   "year": "2026",
   "spotlight": true,
   "showInPortfolio": false,
-  "techStack": [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Tailwind CSS",
-    "GSAP"
-  ],
+  "techStack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP"],
   "actions": {
     "open": "https://alifdaniel.dpdns.org",
     "github": "https://github.com/ALXP-DANIEL/PORTFOLIO"

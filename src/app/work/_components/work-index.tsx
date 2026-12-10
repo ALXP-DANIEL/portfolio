@@ -3,7 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Icons } from "@/components/icons";
 import BlurImage from "@/components/ui/blur-image";
 import SectionLabel from "@/components/ui/section-label";
@@ -17,10 +17,26 @@ export default function WorkIndex({
   projects: readonly Project[];
 }) {
   const [active, setActive] = useState<number | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const rootRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
 
-  const activeProject = active === null ? null : projects[active];
+  const categories = useMemo(() => {
+    const unique = Array.from(
+      new Set(projects.map((p) => p.category).filter(Boolean)),
+    );
+    return unique.length >= 2 ? ["All", ...unique] : [];
+  }, [projects]);
+
+  const filteredProjects = useMemo(
+    () =>
+      selectedCategory === "All"
+        ? projects
+        : projects.filter((p) => p.category === selectedCategory),
+    [projects, selectedCategory],
+  );
+
+  const activeProject = active === null ? null : filteredProjects[active];
   const activeCover =
     activeProject?.cover ?? activeProject?.gallery[0]?.src ?? null;
 
@@ -86,9 +102,40 @@ export default function WorkIndex({
           All Work
         </SectionLabel>
         <p className="font-mono text-[11px] tracking-wide text-foreground/55">
-          {String(projects.length).padStart(2, "0")} projects
+          {String(filteredProjects.length).padStart(2, "0")} projects
         </p>
       </div>
+
+      {categories.length > 0 ? (
+        <fieldset
+          aria-label="Filter projects by category"
+          className="mb-6 flex flex-wrap gap-2 border-0 p-0"
+        >
+          {categories.map((category) => {
+            const isSelected = selectedCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                data-reticle
+                aria-pressed={isSelected}
+                onClick={() => {
+                  setSelectedCategory(category);
+                  setActive(null);
+                }}
+                className={cn(
+                  "rounded-full border px-3 py-1 font-mono text-[11px] tracking-wide transition-colors",
+                  isSelected
+                    ? "border-foreground bg-foreground text-background"
+                    : "border-border bg-background/60 text-foreground/60 hover:border-foreground/30 hover:text-foreground",
+                )}
+              >
+                {category}
+              </button>
+            );
+          })}
+        </fieldset>
+      ) : null}
 
       {projects.length === 0 ? (
         <div className="flex flex-col items-center gap-3 border-t border-border py-24 text-center">
@@ -143,7 +190,7 @@ export default function WorkIndex({
 
           {/* desktop: editorial hover list */}
           <ul className="hidden lg:block" onMouseLeave={() => setActive(null)}>
-            {projects.map((project, index) => {
+            {filteredProjects.map((project, index) => {
               const dim = active !== null && active !== index;
               const cover = project.cover ?? project.gallery[0]?.src;
               return (
@@ -200,7 +247,7 @@ export default function WorkIndex({
 
           {/* mobile / tablet: compact list */}
           <ol className="flex flex-col gap-2.5 lg:hidden">
-            {projects.map((project, index) => {
+            {filteredProjects.map((project, index) => {
               const cover = project.cover ?? project.gallery[0]?.src;
               const num = String(index + 1).padStart(2, "0");
               return (
@@ -241,7 +288,7 @@ export default function WorkIndex({
                       </h3>
                       <div className="mt-1 flex items-center gap-2">
                         {project.featured ? (
-                          <span className="size-1.5 rounded-full bg-amber-300" />
+                          <span className="size-1.5 rounded-full bg-amber-500 dark:bg-amber-300" />
                         ) : null}
                         <span className="font-mono text-[10px] tracking-wide text-foreground/60">
                           {project.year}

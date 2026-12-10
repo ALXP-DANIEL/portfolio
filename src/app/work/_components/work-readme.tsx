@@ -34,13 +34,13 @@ const components: Components = {
       target="_blank"
       rel="noreferrer"
       data-reticle
-      className="text-foreground underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white/60"
+      className="text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground/60"
     >
       {children}
     </a>
   ),
   ul: ({ children }) => (
-    <ul className="mt-4 flex flex-col gap-2 text-sm leading-7 text-foreground/65">
+    <ul className="mt-4 flex list-disc flex-col gap-2 pl-5 text-sm leading-7 text-foreground/65">
       {children}
     </ul>
   ),
@@ -58,7 +58,7 @@ const components: Components = {
     </code>
   ),
   pre: ({ children }) => (
-    <pre className="mt-4 overflow-x-auto rounded-xl border border-border bg-foreground/5 p-4 font-mono text-[13px] leading-6 text-foreground/80">
+    <pre className="mt-4 overflow-x-auto rounded-xl border border-border bg-foreground/5 p-4 font-mono text-[13px] leading-6 text-foreground/80 [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-inherit">
       {children}
     </pre>
   ),
@@ -68,6 +68,25 @@ const components: Components = {
     </blockquote>
   ),
   hr: () => <hr className="my-8 border-border" />,
+  table: ({ children }) => (
+    <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+      <table className="w-full border-collapse text-left text-sm">
+        {children}
+      </table>
+    </div>
+  ),
+  thead: ({ children }) => (
+    <thead className="border-b border-border bg-foreground/5 font-mono text-[11px] tracking-wider text-foreground/70 uppercase">
+      {children}
+    </thead>
+  ),
+  tr: ({ children }) => (
+    <tr className="border-b border-border last:border-b-0">{children}</tr>
+  ),
+  th: ({ children }) => <th className="px-4 py-2.5 font-medium">{children}</th>,
+  td: ({ children }) => (
+    <td className="px-4 py-2.5 text-foreground/65">{children}</td>
+  ),
   img: ({ src, alt }) =>
     typeof src === "string" ? (
       <BlurImage

@@ -88,6 +88,7 @@ export default function NavigationDesktop({
         className="site-nav-desktop fixed z-250 hidden lg:block"
       >
         <nav
+          aria-label="Primary"
           className={cn(
             "relative flex items-center gap-0.5 overflow-hidden rounded-full border border-border bg-background p-1.5 shadow-lg transition-[border-radius] duration-300 ease-out",
             atTop

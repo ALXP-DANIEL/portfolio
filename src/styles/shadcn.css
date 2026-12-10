@@ -168,6 +168,7 @@
      but only once it has actually mounted — see grid-background.tsx. */
   @media (pointer: fine) {
     html[data-cursor-ready="true"] * {
+      /* biome-ignore lint/complexity/noImportantStyles: override pointer cursor globally for custom reticle */
       cursor: none !important;
     }
 
@@ -178,6 +179,7 @@
 
     /* The reticle paints beneath modal overlays; hand back the real cursor. */
     html[data-cursor-ready="true"][data-overlay-open="true"] * {
+      /* biome-ignore lint/complexity/noImportantStyles: restore native cursor above modal overlays */
       cursor: auto !important;
     }
   }
@@ -190,9 +192,13 @@
     *,
     *::before,
     *::after {
+      /* biome-ignore lint/complexity/noImportantStyles: enforce reduced motion across all CSS rules */
       animation-duration: 0.01ms !important;
+      /* biome-ignore lint/complexity/noImportantStyles: enforce reduced motion across all CSS rules */
       animation-iteration-count: 1 !important;
+      /* biome-ignore lint/complexity/noImportantStyles: enforce reduced motion across all CSS rules */
       transition-duration: 0.01ms !important;
+      /* biome-ignore lint/complexity/noImportantStyles: enforce reduced motion across all CSS rules */
       scroll-behavior: auto !important;
     }
   }

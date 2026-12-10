@@ -6,12 +6,12 @@ different project names or descriptions in separate presentation files.
 
 ## Asset contract
 
-| File | Size / shape | Use |
-| --- | --- | --- |
-| `cover-thumbnail.jpeg` | 1600 × 900, 16:9 | Portfolio index and case-study cover |
-| `cover-spotlight.jpeg` | 2400 × 1350, 16:9 | Portfolio spotlight |
-| `profile-cover-v2.jpeg` | Subject-specific crop | GitHub profile bento |
-| `preview-*.jpeg` | Actual screen size | Product gallery |
+| File                    | Size / shape          | Use                                  |
+| ----------------------- | --------------------- | ------------------------------------ |
+| `cover-thumbnail.jpeg`  | 1600 × 900, 16:9      | Portfolio index and case-study cover |
+| `cover-spotlight.jpeg`  | 2400 × 1350, 16:9     | Portfolio spotlight                  |
+| `profile-cover-v2.jpeg` | Subject-specific crop | GitHub profile bento                 |
+| `preview-*.jpeg`        | Actual screen size    | Product gallery                      |
 
 Set `thumbnail`, `spotlightImage`, and `profileImage` to these relative paths.
 Use `profileSummary` for a short profile caption (40 characters maximum).
